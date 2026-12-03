@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { api } from './api.js';
 import { AppCtx, Layout, Loading } from './ui.jsx';
+import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Crud from './pages/Crud.jsx';
@@ -22,7 +23,10 @@ export default function App() {
   const staff = user && ['hod', 'admin'].includes(user.role);
   return <AppCtx.Provider value={{ user, setUser, flash, notify }}><Routes>
     <Route path="/login" element={user ? <Navigate to="/" /> : <Login />} />
-    {!user ? <Route path="*" element={<Navigate to="/login" />} /> : <Route element={<Layout />}>
+    {!user ? <>
+      <Route path="/" element={<Landing />} />
+      <Route path="*" element={<Navigate to="/login" />} />
+    </> : <Route element={<Layout />}>
       <Route path="/" element={staff ? <Dashboard /> : <Navigate to="/view" />} />
       {staff && <>
         {['classes', 'modules', 'teachers', 'rooms'].map(e => <Route key={e} path={'/' + e} element={<Crud key={e} entity={e} />} />)}

@@ -12,6 +12,11 @@
 Logins: `hod / hod123` and `admin / admin123`. Change them after first login (admin → Users).
 Already running the earlier version? Run `npm run migrate` once to add the exam tables without losing data.
 
+## Pages
+- **`/` (visitors)**: a landing page that comes first, with features, how it works, exam timetables, who it is for, FAQ and a **Log in** button. Logged-in users go straight to the dashboard instead.
+- **`/login`**: the login page. Visitors who open any other private address are sent here.
+- Landing page code: `client/src/pages/Landing.jsx` and styles in `client/src/landing.css` (scoped under `.lp`, so the app screens are not affected).
+
 ## Features
 - Classes, teachers (max hours + unavailable periods), rooms/labs, modules, and user accounts (admin).
 - **Timetable Builder**: auto-generate (randomised constraint solver) or add/move lessons by hand. Every save checks class, teacher and room double-booking, teacher unavailability, room capacity and teacher max hours.
